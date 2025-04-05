@@ -12,6 +12,7 @@ from title_screen import TitleScreen
 from choose_calcs_screen import ChooseCalcMethodScreen
 from displacement_calcs_screen import DisplacementCalcScreen
 
+
 ICON_PATH = "icon.png"
 
 class MainWindow(QMainWindow):
