@@ -4,9 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b34528f1-24cc-4a24-91b4-aa648c52cabb" name="Changes" comment="Add ship_types file">
+    <list default="true" id="b34528f1-24cc-4a24-91b4-aa648c52cabb" name="Changes" comment="Add show_results function">
+      <change afterPath="$PROJECT_DIR$/excel_export.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/weights_calcs_screen.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/displacement_calcs_screen.py" beforeDir="false" afterPath="$PROJECT_DIR$/displacement_calcs_screen.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/style.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -43,7 +46,7 @@
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;last_opened_file_path&quot;: &quot;D:/Work/4 КУРС/Диплом/ShipBuildCalc/ShipBuildCalc&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.fileTypes&quot;
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
   }
 }</component>
   <component name="RunManager" selected="Python.gui">
@@ -146,7 +149,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743862423943</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Add show_results function">
+      <option name="closed" value="true" />
+      <created>1743863559104</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1743863559104</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -164,6 +175,7 @@
     <MESSAGE value="Init commit" />
     <MESSAGE value="guy.py is divided into separate files with screens. CSS file has been added." />
     <MESSAGE value="Add ship_types file" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add ship_types file" />
+    <MESSAGE value="Add show_results function" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add show_results function" />
   </component>
 </project>

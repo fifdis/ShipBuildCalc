@@ -11,6 +11,8 @@ from PySide6.QtCore import Qt
 
 from calculations import calculate_t, calculate_T
 
+from excel_export import export
+
 from ship_types import SHIP_TYPES
 
 class DisplacementCalcScreen(QWidget):
@@ -24,15 +26,29 @@ class DisplacementCalcScreen(QWidget):
         left_group = QGroupBox("Входные данные")
         left_layout = QVBoxLayout()
 
+        required_group = QGroupBox("Обязательные")
+        required_group.setObjectName("requiredGroup")
+        required_layout = QVBoxLayout()
+
         self.ship_type_label = QLabel("Тип судна:")
         self.ship_type_combo = QComboBox()
         self.ship_type_combo.addItems(SHIP_TYPES)
 
-        self.project_label = QLabel("Проектный номер:")
-        self.project_input = QLineEdit()
-
         self.displacement_label = QLabel("Водоизмещение (D), т:")
         self.displacement_input = QLineEdit()
+
+        required_layout.addWidget(self.ship_type_label)
+        required_layout.addWidget(self.ship_type_combo)
+        required_layout.addWidget(self.displacement_label)
+        required_layout.addWidget(self.displacement_input)
+
+        required_group.setLayout(required_layout)
+
+        optional_group = QGroupBox("Справочные")
+        optional_layout = QVBoxLayout()
+
+        self.project_label = QLabel("Проектный номер:")
+        self.project_input = QLineEdit()
 
         self.length_label = QLabel("Длина (L), м:")
         self.length_input = QLineEdit()
@@ -46,8 +62,28 @@ class DisplacementCalcScreen(QWidget):
         self.draft_label = QLabel("Осадка (T), м:")
         self.draft_input = QLineEdit()
 
+        self.metal_label = QLabel("Металлоемкость (М), т")
+        self.metal_input = QLineEdit()
+
         self.year_label = QLabel("Год сдачи судна:")
         self.year_input = QLineEdit()
+
+        optional_layout.addWidget(self.project_label)
+        optional_layout.addWidget(self.project_input)
+        optional_layout.addWidget(self.length_label)
+        optional_layout.addWidget(self.length_input)
+        optional_layout.addWidget(self.width_label)
+        optional_layout.addWidget(self.width_input)
+        optional_layout.addWidget(self.height_label)
+        optional_layout.addWidget(self.height_input)
+        optional_layout.addWidget(self.draft_label)
+        optional_layout.addWidget(self.draft_input)
+        optional_layout.addWidget(self.metal_label)
+        optional_layout.addWidget(self.metal_input)
+        optional_layout.addWidget(self.year_label)
+        optional_layout.addWidget(self.year_input)
+
+        optional_group.setLayout(optional_layout)
 
         self.calc_button = QPushButton("Рассчитать")
         self.calc_button.clicked.connect(self.calculate)
@@ -55,28 +91,14 @@ class DisplacementCalcScreen(QWidget):
         back_button = QPushButton("Вернуться назад")
         back_button.clicked.connect(lambda: self.stack.setCurrentIndex(1))
 
-        left_layout.addWidget(self.ship_type_label)
-        left_layout.addWidget(self.ship_type_combo)
-        left_layout.addWidget(self.project_label)
-        left_layout.addWidget(self.project_input)
-        left_layout.addWidget(self.displacement_label)
-        left_layout.addWidget(self.displacement_input)
-        left_layout.addWidget(self.length_label)
-        left_layout.addWidget(self.length_input)
-        left_layout.addWidget(self.width_label)
-        left_layout.addWidget(self.width_input)
-        left_layout.addWidget(self.height_label)
-        left_layout.addWidget(self.height_input)
-        left_layout.addWidget(self.draft_label)
-        left_layout.addWidget(self.draft_input)
-        left_layout.addWidget(self.year_label)
-        left_layout.addWidget(self.year_input)
+
+        left_layout.addWidget(required_group)
+        left_layout.addWidget(optional_group)
         left_layout.addWidget(self.calc_button)
         left_layout.addWidget(back_button)
 
         left_group.setLayout(left_layout)
 
-        # === Группа для результатов ===
         right_group = QGroupBox("Результаты")
 
         right_layout = QVBoxLayout()
@@ -88,11 +110,14 @@ class DisplacementCalcScreen(QWidget):
         self.result_width_label = QLabel("Ширина (B), м: ")
         self.result_height_label = QLabel("Высота борта (H), м: ")
         self.result_draft_label = QLabel("Осадка (T), м: ")
+        self.result_metal_label = QLabel("Металлоемкость (М), т: ")
         self.result_year_label = QLabel("Год сдачи судна: ")
-
 
         self.result_label = QLabel("Результат проектной трудоемкости (T): ")
         self.result_t_label = QLabel("Результат удельной трудоемкости (t): ")
+
+        self.excel_export_button = QPushButton("Загрузить данные в Excel")
+        self.excel_export_button.clicked.connect(self.export_to_excel)
 
         right_layout.addWidget(self.result_type_label)
         right_layout.addWidget(self.result_project_label)
@@ -101,9 +126,10 @@ class DisplacementCalcScreen(QWidget):
         right_layout.addWidget(self.result_width_label)
         right_layout.addWidget(self.result_height_label)
         right_layout.addWidget(self.result_draft_label)
-        right_layout.addWidget(self.result_type_label)
+        right_layout.addWidget(self.result_metal_label)
         right_layout.addWidget(self.result_label)
         right_layout.addWidget(self.result_t_label)
+        right_layout.addWidget(self.excel_export_button)
 
         right_group.setLayout(right_layout)
 
@@ -132,16 +158,39 @@ class DisplacementCalcScreen(QWidget):
             QMessageBox.critical(self, "Ошибка", f"Проверьте правильность введенных данных. Ошибка: {e}")
 
     def show_results(self, t, T):
+        def get_or_default(widget: QLineEdit) -> str:
+            text = widget.text().strip()
+            return text if text else "Не указано."
+
         self.result_type_label.setText(f"Тип судна: {self.ship_type_combo.currentText()}")
-        self.result_project_label.setText(f"Проектный номер: {self.project_input.text()}")
-        self.result_displacement_label.setText(f"Водоизмещение (D), т: {self.displacement_input.text()}")
-        self.result_length_label.setText(f"Длина (L), м: {self.length_input.text()}")
-        self.result_width_label.setText(f"Ширина (B), м: {self.width_input.text()}")
-        self.result_height_label.setText(f"Высота борта (H), м: {self.height_input.text()}")
-        self.result_draft_label.setText(f"Осадка (T), м: {self.draft_input.text()}")
-        self.result_year_label.setText(f"Год сдачи судна: {self.year_input.text()}")
+        self.result_project_label.setText(f"Проектный номер: {get_or_default(self.project_input)}")
+        self.result_displacement_label.setText(f"Водоизмещение (D), т: {self.displacement_input.text().strip()}")
+        self.result_length_label.setText(f"Длина (L), м: {get_or_default(self.length_input)}")
+        self.result_width_label.setText(f"Ширина (B), м: {get_or_default(self.width_input)}")
+        self.result_height_label.setText(f"Высота борта (H), м: {get_or_default(self.height_input)}")
+        self.result_draft_label.setText(f"Осадка (T), м: {get_or_default(self.draft_input)}")
+        self.result_metal_label.setText(f"Металлоемкость (М), т: {get_or_default(self.metal_input)}")
+        self.result_year_label.setText(f"Год сдачи судна: {get_or_default(self.year_input)}")
 
         self.result_label.setText(f"Результат проектной трудоемкости (T): {T:.2f} чел.ч")
         self.result_t_label.setText(f"Результат удельной трудоемкости (t): {t:.2f} чел.ч/т")
+
+    def export_to_excel(self):
+        ship_type = self.ship_type_combo.currentText()
+        project = self.project_input.text().strip() or "NULL"
+        displacement = float(self.displacement_input.text().strip())
+        length = float(self.length_input.text().strip()) or "NULL"
+        width = float(self.width_input.text().strip()) or "NULL"
+        height = float(self.height_input.text().strip()) or "NULL"
+        draft = float(self.draft_input.text().strip()) or "NULL"
+        metal = float(self.metal_input.text().strip()) or "NULL"
+        year = float(self.year_input.text().strip()) or "NULL"
+        t_text = float(self.result_t_label.text().split(":")[-1].replace(" чел.ч/т", "").strip())
+        T_text = float(self.result_label.text().split(":")[-1].replace(" чел.ч", "").strip())
+
+        parameters_list = [ship_type, project, displacement, length, width, height, draft, year, t_text, T_text]
+
+        export(parameters_list)
+        QMessageBox.information(self, "Успех", "Данные успешно добавлены в Excel.")
 
 
