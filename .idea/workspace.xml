@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b34528f1-24cc-4a24-91b4-aa648c52cabb" name="Changes" comment="guy.py is divided into separate files with screens. CSS file has been added." />
+    <list default="true" id="b34528f1-24cc-4a24-91b4-aa648c52cabb" name="Changes" comment="Add ship_types file">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/displacement_calcs_screen.py" beforeDir="false" afterPath="$PROJECT_DIR$/displacement_calcs_screen.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -135,7 +138,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743862281929</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Add ship_types file">
+      <option name="closed" value="true" />
+      <created>1743862423943</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1743862423943</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -152,6 +163,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Init commit" />
     <MESSAGE value="guy.py is divided into separate files with screens. CSS file has been added." />
-    <option name="LAST_COMMIT_MESSAGE" value="guy.py is divided into separate files with screens. CSS file has been added." />
+    <MESSAGE value="Add ship_types file" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add ship_types file" />
   </component>
 </project>

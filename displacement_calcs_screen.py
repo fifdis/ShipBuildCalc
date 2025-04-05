@@ -1,6 +1,5 @@
 import sys
 
-
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget,
     QLabel, QStackedWidget, QVBoxLayout,
@@ -85,11 +84,11 @@ class DisplacementCalcScreen(QWidget):
         self.result_type_label = QLabel("Тип судна: ")
         self.result_project_label = QLabel("Проектный номер: ")
         self.result_displacement_label = QLabel("Водоизмещение (D), т: ")
-        self.result_length_label = QLabel("Тип судна: ")
-        self.result_width_label = QLabel("Тип судна: ")
-        self.result_height_label = QLabel("Тип судна: ")
-        self.result_draft_label = QLabel("Тип судна: ")
-        self.result_year_label = QLabel("Тип судна: ")
+        self.result_length_label = QLabel("Длина (L), м: ")
+        self.result_width_label = QLabel("Ширина (B), м: ")
+        self.result_height_label = QLabel("Высота борта (H), м: ")
+        self.result_draft_label = QLabel("Осадка (T), м: ")
+        self.result_year_label = QLabel("Год сдачи судна: ")
 
 
         self.result_label = QLabel("Результат проектной трудоемкости (T): ")
@@ -127,8 +126,22 @@ class DisplacementCalcScreen(QWidget):
             t = calculate_t(displacement, ship_type)
             T = calculate_T(displacement, t)
 
-            self.result_label.setText(f"Результат проектной трудоемкости (T): {T:.2f} чел.ч")
-            self.result_t_label.setText(f"Результат удельной трудоемкости (t): {t:.2f} чел.ч/т")
+            self.show_results(t, T)
 
         except ValueError as e:
             QMessageBox.critical(self, "Ошибка", f"Проверьте правильность введенных данных. Ошибка: {e}")
+
+    def show_results(self, t, T):
+        self.result_type_label.setText(f"Тип судна: {self.ship_type_combo.currentText()}")
+        self.result_project_label.setText(f"Проектный номер: {self.project_input.text()}")
+        self.result_displacement_label.setText(f"Водоизмещение (D), т: {self.displacement_input.text()}")
+        self.result_length_label.setText(f"Длина (L), м: {self.length_input.text()}")
+        self.result_width_label.setText(f"Ширина (B), м: {self.width_input.text()}")
+        self.result_height_label.setText(f"Высота борта (H), м: {self.height_input.text()}")
+        self.result_draft_label.setText(f"Осадка (T), м: {self.draft_input.text()}")
+        self.result_year_label.setText(f"Год сдачи судна: {self.year_input.text()}")
+
+        self.result_label.setText(f"Результат проектной трудоемкости (T): {T:.2f} чел.ч")
+        self.result_t_label.setText(f"Результат удельной трудоемкости (t): {t:.2f} чел.ч/т")
+
+
