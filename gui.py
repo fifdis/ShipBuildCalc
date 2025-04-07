@@ -30,9 +30,11 @@ class MainWindow(QMainWindow):
         self.calc_method_screen = ChooseCalcMethodScreen(self.stack)
         self.displacement_calc_screen = DisplacementCalcScreen(self.stack)
 
+
         self.stack.addWidget(self.title_screen)
         self.stack.addWidget(self.calc_method_screen)
         self.stack.addWidget(self.displacement_calc_screen)
+        self.stack.addWidget(self.weights_calc_screen)
 
         self.setCentralWidget(self.stack)
 

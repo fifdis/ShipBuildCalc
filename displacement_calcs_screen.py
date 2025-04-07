@@ -11,7 +11,7 @@ from PySide6.QtCore import Qt
 
 from calculations import calculate_t, calculate_T
 
-from excel_export import export
+from excel_export import displacement_export
 
 from ship_types import SHIP_TYPES
 
@@ -127,6 +127,7 @@ class DisplacementCalcScreen(QWidget):
         right_layout.addWidget(self.result_height_label)
         right_layout.addWidget(self.result_draft_label)
         right_layout.addWidget(self.result_metal_label)
+        right_layout.addWidget(self.result_year_label)
         right_layout.addWidget(self.result_label)
         right_layout.addWidget(self.result_t_label)
         right_layout.addWidget(self.excel_export_button)
@@ -175,22 +176,30 @@ class DisplacementCalcScreen(QWidget):
         self.result_label.setText(f"Результат проектной трудоемкости (T): {T:.2f} чел.ч")
         self.result_t_label.setText(f"Результат удельной трудоемкости (t): {t:.2f} чел.ч/т")
 
+    def to_float(self, text, default=0.0):
+        try:
+            return float(text.strip())
+        except ValueError:
+            return default
+
     def export_to_excel(self):
         ship_type = self.ship_type_combo.currentText()
-        project = self.project_input.text().strip() or "NULL"
-        displacement = float(self.displacement_input.text().strip())
-        length = float(self.length_input.text().strip()) or "NULL"
-        width = float(self.width_input.text().strip()) or "NULL"
-        height = float(self.height_input.text().strip()) or "NULL"
-        draft = float(self.draft_input.text().strip()) or "NULL"
-        metal = float(self.metal_input.text().strip()) or "NULL"
-        year = float(self.year_input.text().strip()) or "NULL"
-        t_text = float(self.result_t_label.text().split(":")[-1].replace(" чел.ч/т", "").strip())
-        T_text = float(self.result_label.text().split(":")[-1].replace(" чел.ч", "").strip())
+        project = self.project_input.text().strip() or "Не указано"
+        displacement = self.to_float(self.displacement_input.text())
+        length = self.to_float(self.length_input.text())
+        width = self.to_float(self.width_input.text())
+        height = self.to_float(self.height_input.text())
+        draft = self.to_float(self.draft_input.text())
+        metal = self.to_float(self.metal_input.text())
+        year = self.to_float(self.year_input.text())
 
-        parameters_list = [ship_type, project, displacement, length, width, height, draft, year, t_text, T_text]
+        t_text = self.to_float(self.result_t_label.text().split(":")[-1].replace(" чел.ч/т", ""))
+        T_text = self.to_float(self.result_label.text().split(":")[-1].replace(" чел.ч", ""))
 
-        export(parameters_list)
+        parameters_list = [ship_type, project, displacement, length, width, height, draft, metal, year, t_text, T_text]
+
+        displacement_export(parameters_list)
         QMessageBox.information(self, "Успех", "Данные успешно добавлены в Excel.")
+
 
 

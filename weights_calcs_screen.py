@@ -9,7 +9,7 @@ from PySide6.QtCore import Qt
 
 from calculations import calculate_t, calculate_T
 
-from excel_export import export
+from excel_export import displacement_export
 
 from ship_types import SHIP_TYPES
 
