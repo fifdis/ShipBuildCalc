@@ -30,7 +30,7 @@ class ChooseCalcMethodScreen(QWidget):
 
         self.btn_mass_loads = QPushButton("По нагрузкам масс")
         self.btn_mass_loads.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
-        self.btn_mass_loads.clicked.connect(self.show_under_development)
+        self.btn_mass_loads.clicked.connect(lambda: self.stack.setCurrentIndex(3))
 
         button_layout.addWidget(self.btn_displacement)
         button_layout.addWidget(self.btn_mass_loads)

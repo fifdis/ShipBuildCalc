@@ -11,6 +11,7 @@ from PySide6.QtCore import Qt
 from title_screen import TitleScreen
 from choose_calcs_screen import ChooseCalcMethodScreen
 from displacement_calcs_screen import DisplacementCalcScreen
+from weights_calcs_screen import WeightsCalcScreen
 
 
 ICON_PATH = "icon.png"
@@ -29,6 +30,7 @@ class MainWindow(QMainWindow):
         self.title_screen = TitleScreen(self.stack)
         self.calc_method_screen = ChooseCalcMethodScreen(self.stack)
         self.displacement_calc_screen = DisplacementCalcScreen(self.stack)
+        self.weights_calc_screen = WeightsCalcScreen(self.stack)
 
 
         self.stack.addWidget(self.title_screen)
