@@ -52,7 +52,17 @@ QGroupBox::title#requiredGroup {
     subcontrol-position: top center;
     padding: 0 10px;
 }
+QGroupBox#optionalGroup {
+    border: 2px solid gray;
+    border-radius: 10px;
+    padding: 10px;
+}
 
+QGroupBox::title#optionalGroup {
+    subcontrol-origin: margin;
+    subcontrol-position: top center;
+    padding: 0 10px;
+}
 
 QLabel {
     font-size: 14px;

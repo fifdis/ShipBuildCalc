@@ -35,14 +35,30 @@ class WeightsCalcScreen(QWidget):
         self.displacement_label = QLabel("Водоизмещение (D), т:")
         self.displacement_input = QLineEdit()
 
+        self.hull_weight_label = QLabel("Масса корпуса судна (Mk), т:")
+        self.hull_weight_input = QLineEdit()
+
+        self.systems_weight_label = QLabel("Масса систем судна (Mтр), т:")
+        self.systems_weight_input = QLineEdit()
+
+        self.mechanism_weight_label = QLabel("Масса механизмов и оборудования судна (Mмех), т:")
+        self.mechanism_weight_input = QLineEdit()
+
         required_layout.addWidget(self.ship_type_label)
         required_layout.addWidget(self.ship_type_combo)
         required_layout.addWidget(self.displacement_label)
         required_layout.addWidget(self.displacement_input)
+        required_layout.addWidget(self.hull_weight_label)
+        required_layout.addWidget(self.hull_weight_input)
+        required_layout.addWidget(self.systems_weight_label)
+        required_layout.addWidget(self.systems_weight_input)
+        required_layout.addWidget(self.mechanism_weight_label)
+        required_layout.addWidget(self.mechanism_weight_input)
 
         required_group.setLayout(required_layout)
 
         optional_group = QGroupBox("Справочные")
+        optional_group.setObjectName("optionalGroup")
         optional_layout = QVBoxLayout()
 
         self.project_label = QLabel("Проектный номер:")

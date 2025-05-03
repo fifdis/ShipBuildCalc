@@ -45,6 +45,7 @@ class DisplacementCalcScreen(QWidget):
         required_group.setLayout(required_layout)
 
         optional_group = QGroupBox("Справочные")
+        optional_group.setObjectName("optionalGroup")
         optional_layout = QVBoxLayout()
 
         self.project_label = QLabel("Проектный номер:")
