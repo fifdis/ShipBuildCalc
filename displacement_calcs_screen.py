@@ -10,10 +10,9 @@ from PySide6.QtGui import QIcon, Qt, QPixmap, QPalette, QColor
 from PySide6.QtCore import Qt
 
 from calculations import calculate_t, calculate_T
-
 from excel_export import displacement_export
-
 from ship_types import SHIP_TYPES
+
 
 class DisplacementCalcScreen(QWidget):
     def __init__(self, stack):
@@ -32,6 +31,8 @@ class DisplacementCalcScreen(QWidget):
 
         self.ship_type_label = QLabel("Тип судна:")
         self.ship_type_combo = QComboBox()
+        self.ship_type_combo.setEditable(True)
+        self.ship_type_combo.setInsertPolicy(QComboBox.NoInsert)
         self.ship_type_combo.addItems(SHIP_TYPES)
 
         self.displacement_label = QLabel("Водоизмещение (D), т:")
@@ -153,6 +154,9 @@ class DisplacementCalcScreen(QWidget):
 
             t = calculate_t(displacement, ship_type)
             T = calculate_T(displacement, t)
+
+            if t < 0 or T < 0:
+                raise ValueError("Результаты не могут быть отрицательными. ")
 
             self.show_results(t, T)
 

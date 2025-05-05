@@ -1,5 +1,4 @@
 #coding: utf-8
-
 import math
 from database import get_formula_by_ship_name
 

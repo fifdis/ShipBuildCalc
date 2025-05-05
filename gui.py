@@ -21,9 +21,12 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle("Калькулятор трудоемкости строительства судов")
         self.setGeometry(100, 100, 1000, 600)
+        
+        # Set window icon
+        self.setWindowIcon(QIcon(ICON_PATH))
 
         palette = QPalette()
-        palette.setColor(QPalette.Window, QColor("#003357"))
+        palette.setColor(QPalette.Window, QColor("#b6e3fc"))
         self.setPalette(palette)
 
         self.stack = QStackedWidget()

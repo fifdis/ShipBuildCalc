@@ -10,7 +10,6 @@ from PySide6.QtCore import Qt
 from calculations import calculate_t, calculate_T
 
 from excel_export import weights_export
-
 from ship_types import SHIP_TYPES
 
 class WeightsCalcScreen(QWidget):
@@ -30,7 +29,10 @@ class WeightsCalcScreen(QWidget):
 
         self.ship_type_label = QLabel("Тип судна:")
         self.ship_type_combo = QComboBox()
+        self.ship_type_combo.setEditable(True)
+        self.ship_type_combo.setInsertPolicy(QComboBox.NoInsert)
         self.ship_type_combo.addItems(SHIP_TYPES)
+        self.ship_type_combo.currentTextChanged.connect(self.update_required_fields)
 
         self.displacement_label = QLabel("Водоизмещение (D), т:")
         self.displacement_input = QLineEdit()
@@ -54,6 +56,10 @@ class WeightsCalcScreen(QWidget):
         required_layout.addWidget(self.systems_weight_input)
         required_layout.addWidget(self.mechanism_weight_label)
         required_layout.addWidget(self.mechanism_weight_input)
+
+        # Store references to dynamic fields
+        self.biodefense_weight_label = None
+        self.biodefense_weight_input = None
 
         required_group.setLayout(required_layout)
 
@@ -84,16 +90,16 @@ class WeightsCalcScreen(QWidget):
 
         optional_layout.addWidget(self.project_label)
         optional_layout.addWidget(self.project_input)
-        optional_layout.addWidget(self.length_label)
-        optional_layout.addWidget(self.length_input)
-        optional_layout.addWidget(self.width_label)
-        optional_layout.addWidget(self.width_input)
-        optional_layout.addWidget(self.height_label)
-        optional_layout.addWidget(self.height_input)
-        optional_layout.addWidget(self.draft_label)
-        optional_layout.addWidget(self.draft_input)
-        optional_layout.addWidget(self.metal_label)
-        optional_layout.addWidget(self.metal_input)
+#        optional_layout.addWidget(self.length_label)
+#        optional_layout.addWidget(self.length_input)
+#        optional_layout.addWidget(self.width_label)
+#        optional_layout.addWidget(self.width_input)
+#        optional_layout.addWidget(self.height_label)
+#        optional_layout.addWidget(self.height_input)
+#        optional_layout.addWidget(self.draft_label)
+#        optional_layout.addWidget(self.draft_input)
+#        optional_layout.addWidget(self.metal_label)
+#        optional_layout.addWidget(self.metal_input)
         optional_layout.addWidget(self.year_label)
         optional_layout.addWidget(self.year_input)
 
@@ -135,12 +141,12 @@ class WeightsCalcScreen(QWidget):
 
         right_layout.addWidget(self.result_type_label)
         right_layout.addWidget(self.result_project_label)
-        right_layout.addWidget(self.result_displacement_label)
-        right_layout.addWidget(self.result_length_label)
-        right_layout.addWidget(self.result_width_label)
-        right_layout.addWidget(self.result_height_label)
-        right_layout.addWidget(self.result_draft_label)
-        right_layout.addWidget(self.result_metal_label)
+#        right_layout.addWidget(self.result_displacement_label)
+#        right_layout.addWidget(self.result_length_label)
+#        right_layout.addWidget(self.result_width_label)
+#        right_layout.addWidget(self.result_height_label)
+#        right_layout.addWidget(self.result_draft_label)
+#        right_layout.addWidget(self.result_metal_label)
         right_layout.addWidget(self.result_year_label)
         right_layout.addWidget(self.result_label)
         right_layout.addWidget(self.result_t_label)
@@ -214,6 +220,24 @@ class WeightsCalcScreen(QWidget):
 
         weights_export(parameters_list)
         QMessageBox.information(self, "Успех", "Данные успешно добавлены в Excel.")
+
+    def update_required_fields(self, ship_type):
+        # Remove existing dynamic fields if they exist
+        if self.biodefense_weight_label:
+            self.biodefense_weight_label.deleteLater()
+            self.biodefense_weight_input.deleteLater()
+            self.biodefense_weight_label = None
+            self.biodefense_weight_input = None
+
+        if (ship_type == "Суда атомно-технологического обслуживания" or 
+            ship_type == "Ледоколы атомные мощностью более 60МВт" or 
+            ship_type == "Ледоколы атомные мощностью до 60МВт"):
+            self.biodefense_weight_label = QLabel("Масса систем биологической защиты (Mбз), т:")
+            self.biodefense_weight_input = QLineEdit()
+            
+            required_layout = self.findChild(QGroupBox, "requiredGroup").layout()
+            required_layout.addWidget(self.biodefense_weight_label)
+            required_layout.addWidget(self.biodefense_weight_input)
 
 
 

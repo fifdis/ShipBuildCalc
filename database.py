@@ -23,3 +23,12 @@ def get_formula_by_ship_name(ship_name: str) -> str:
             return result[0] if result else None
     finally:
         conn.close()
+
+def get_ship_types():
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT name FROM shiptypes")
+            return [row[0] for row in cur.fetchall()]
+    finally:
+        conn.close()
