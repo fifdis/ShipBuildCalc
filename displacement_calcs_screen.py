@@ -64,9 +64,6 @@ class DisplacementCalcScreen(QWidget):
         self.draft_label = QLabel("Осадка (T), м:")
         self.draft_input = QLineEdit()
 
-        self.metal_label = QLabel("Металлоемкость (М), т")
-        self.metal_input = QLineEdit()
-
         self.year_label = QLabel("Год сдачи судна:")
         self.year_input = QLineEdit()
 
@@ -80,8 +77,6 @@ class DisplacementCalcScreen(QWidget):
         optional_layout.addWidget(self.height_input)
         optional_layout.addWidget(self.draft_label)
         optional_layout.addWidget(self.draft_input)
-        optional_layout.addWidget(self.metal_label)
-        optional_layout.addWidget(self.metal_input)
         optional_layout.addWidget(self.year_label)
         optional_layout.addWidget(self.year_input)
 
@@ -112,7 +107,6 @@ class DisplacementCalcScreen(QWidget):
         self.result_width_label = QLabel("Ширина (B), м: ")
         self.result_height_label = QLabel("Высота борта (H), м: ")
         self.result_draft_label = QLabel("Осадка (T), м: ")
-        self.result_metal_label = QLabel("Металлоемкость (М), т: ")
         self.result_year_label = QLabel("Год сдачи судна: ")
 
         self.result_label = QLabel("Результат проектной трудоемкости (T): ")
@@ -128,7 +122,6 @@ class DisplacementCalcScreen(QWidget):
         right_layout.addWidget(self.result_width_label)
         right_layout.addWidget(self.result_height_label)
         right_layout.addWidget(self.result_draft_label)
-        right_layout.addWidget(self.result_metal_label)
         right_layout.addWidget(self.result_year_label)
         right_layout.addWidget(self.result_label)
         right_layout.addWidget(self.result_t_label)
@@ -175,7 +168,6 @@ class DisplacementCalcScreen(QWidget):
         self.result_width_label.setText(f"Ширина (B), м: {get_or_default(self.width_input)}")
         self.result_height_label.setText(f"Высота борта (H), м: {get_or_default(self.height_input)}")
         self.result_draft_label.setText(f"Осадка (T), м: {get_or_default(self.draft_input)}")
-        self.result_metal_label.setText(f"Металлоемкость (М), т: {get_or_default(self.metal_input)}")
         self.result_year_label.setText(f"Год сдачи судна: {get_or_default(self.year_input)}")
 
         self.result_label.setText(f"Результат проектной трудоемкости (T): {T:.2f} чел.ч")
