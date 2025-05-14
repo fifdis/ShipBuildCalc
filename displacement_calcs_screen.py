@@ -63,12 +63,12 @@ class DisplacementCalcScreen(QWidget):
         required_layout.addWidget(self.series_number_input)
 
         required_group.setLayout(required_layout)
-
+        '''
         optional_group = QGroupBox("Справочные")
         optional_group.setObjectName("optionalGroup")
         optional_layout = QVBoxLayout()
-        optional_layout.setSpacing(10)  
-
+        optional_layout.setSpacing(10)
+        
         self.length_label = QLabel("Длина (L), м:")
         self.length_input = QLineEdit()
 
@@ -91,7 +91,7 @@ class DisplacementCalcScreen(QWidget):
         optional_layout.addWidget(self.draft_input)
 
         optional_group.setLayout(optional_layout)
-
+        '''
         self.calc_button = QPushButton("Рассчитать")
         self.calc_button.clicked.connect(self.calculate)
 
@@ -99,7 +99,7 @@ class DisplacementCalcScreen(QWidget):
         back_button.clicked.connect(lambda: self.stack.setCurrentIndex(1))
 
         left_layout.addWidget(required_group)
-        left_layout.addWidget(optional_group)
+        #left_layout.addWidget(optional_group)
         left_layout.addWidget(self.calc_button)
         left_layout.addWidget(back_button)
 
@@ -112,10 +112,12 @@ class DisplacementCalcScreen(QWidget):
         self.result_type_label = QLabel("Тип судна: ")
         self.result_project_label = QLabel("Проектный номер: ")
         self.result_displacement_label = QLabel("Водоизмещение (D), т: ")
+        '''
         self.result_length_label = QLabel("Длина (L), м: ")
         self.result_width_label = QLabel("Ширина (B), м: ")
         self.result_height_label = QLabel("Высота борта (H), м: ")
         self.result_draft_label = QLabel("Осадка (T), м: ")
+        '''
         self.result_year_label = QLabel("Год сдачи судна: ")
 
         self.result_label = QLabel("Результат проектной трудоемкости (T): ")
@@ -128,10 +130,12 @@ class DisplacementCalcScreen(QWidget):
         right_layout.addWidget(self.result_type_label)
         right_layout.addWidget(self.result_project_label)
         right_layout.addWidget(self.result_displacement_label)
+        '''
         right_layout.addWidget(self.result_length_label)
         right_layout.addWidget(self.result_width_label)
         right_layout.addWidget(self.result_height_label)
         right_layout.addWidget(self.result_draft_label)
+        '''
         right_layout.addWidget(self.result_year_label)
         right_layout.addWidget(self.result_label)
         right_layout.addWidget(self.result_t_label)
@@ -193,10 +197,12 @@ class DisplacementCalcScreen(QWidget):
         self.result_type_label.setText(f"Тип судна: {self.ship_type}")
         self.result_project_label.setText(f"Проектный номер: {get_or_default(self.project_input)}")
         self.result_displacement_label.setText(f"Водоизмещение (D), т: {self.displacement_input.text().strip()}")
+        '''
         self.result_length_label.setText(f"Длина (L), м: {get_or_default(self.length_input)}")
         self.result_width_label.setText(f"Ширина (B), м: {get_or_default(self.width_input)}")
         self.result_height_label.setText(f"Высота борта (H), м: {get_or_default(self.height_input)}")
         self.result_draft_label.setText(f"Осадка (T), м: {get_or_default(self.draft_input)}")
+        '''
         self.result_year_label.setText(f"Год сдачи судна: {get_or_default(self.year_input)}")
 
         self.result_label.setText(f"Результат проектной трудоемкости (T): {T:.2f} чел.ч")
@@ -213,10 +219,12 @@ class DisplacementCalcScreen(QWidget):
         ship_type = self.ship_type
         project = self.project_input.text().strip()
         displacement = self.to_float(self.displacement_input.text())
+        '''
         length = self.to_float(self.length_input.text())
         width = self.to_float(self.width_input.text())
         height = self.to_float(self.height_input.text())
         draft = self.to_float(self.draft_input.text())
+        '''
         year = self.to_float(self.year_input.text())
         ships_per_year = self.to_float(self.ships_per_year_input.text())
         series_number = self.to_float(self.series_number_input.text())
@@ -224,7 +232,7 @@ class DisplacementCalcScreen(QWidget):
         t_text = self.to_float(self.result_t_label.text().split(":")[-1].replace(" чел.ч/т", ""))
         T_text = self.to_float(self.result_label.text().split(":")[-1].replace(" чел.ч", ""))
 
-        parameters_list = [ship_type, project, displacement, length, width, height, draft, year, 
+        parameters_list = [ship_type, project, displacement, year,
                          ships_per_year, series_number, t_text, T_text]
 
         displacement_export(parameters_list)

@@ -47,7 +47,6 @@ class ChooseCalcMethodScreen(QWidget):
         content_layout.setAlignment(Qt.AlignCenter)
         content_layout.setSpacing(10)
 
-        # Add ship type selection
         ship_type_group = QGroupBox("Выберите тип судна")
         ship_type_group.setObjectName("typeGroup")
         ship_type_layout = QVBoxLayout()
@@ -56,25 +55,29 @@ class ChooseCalcMethodScreen(QWidget):
         self.ship_type_combo.setEditable(True)
         self.ship_type_combo.setInsertPolicy(QComboBox.NoInsert)
         self.ship_type_combo.addItems(SHIP_TYPES)
+
+        self.ship_type_info = QLabel("Классификация судов приведена в соответствии с п.1 раздела 1 настоящих нормативов")
+        self.ship_type_info.setObjectName("shipInfoLabel")
         
         ship_type_layout.addWidget(self.ship_type_combo)
+        ship_type_layout.addWidget(self.ship_type_info)
         ship_type_group.setLayout(ship_type_layout)
         content_layout.addWidget(ship_type_group)
 
         button_layout = QHBoxLayout()
         button_layout.setSpacing(20)
 
-        self.label = QLabel("Выберите метод расчета:")
+        self.label = QLabel("Выберите метод расчета")
         self.label.setStyleSheet("font-size: 24px; font-weight:bold; color: #030c1c")
         self.label.setAlignment(Qt.AlignCenter)
 
-        self.btn_displacement = QPushButton("По водоизмещению")
+        self.btn_displacement = QPushButton("По водоизмещению\n(при отсутствии расчета нагрузок масс судна)")
         self.btn_displacement.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         self.btn_displacement.clicked.connect(self.on_displacement_click)
 
-        self.btn_mass_loads = QPushButton("По нагрузкам масс")
+        self.btn_mass_loads = QPushButton("По нагрузкам масс\n(при наличии расчета нагрузок масс судна)")
         self.btn_mass_loads.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
-        self.btn_mass_loads.clicked.connect(lambda: self.stack.setCurrentIndex(3))
+        self.btn_mass_loads.clicked.connect(lambda: self.show_under_development())
 
         button_layout.addWidget(self.btn_displacement)
         button_layout.addWidget(self.btn_mass_loads)

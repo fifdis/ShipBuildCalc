@@ -36,6 +36,11 @@ QLabel#authorLabel {
     font-size: 16px;
     color: #08204a;
 }
+QLabel#shipInfoLabel {
+    font-size: 12px;
+    font-style: italic;
+    color: #08204a;
+}
 
 QPushButton {
     background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, stop:0 #52a8ff, stop:1 #005cb8);

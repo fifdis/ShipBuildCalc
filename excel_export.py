@@ -5,7 +5,7 @@ import os
 def displacement_export(parameters_list):
     folder = "excel_reports"
     os.makedirs(folder, exist_ok=True)
-    filename = os.path.join(folder, "results.xlsx")
+    filename = os.path.join(folder, "0results.xlsx")
     file_exists = os.path.exists(filename)
 
     if file_exists:
@@ -15,8 +15,7 @@ def displacement_export(parameters_list):
         wb = Workbook()
         ws = wb.active
         ws.append([
-            "Тип судна", "Проект", "Водоизмещение (D), т",
-            "Длина (L), м", "Ширина (B), м", "Высота борта (H), м", "Осадка(T), м", "Год",
+            "Тип судна", "Проект", "Водоизмещение (D), т", "Год",
             "Удельная трудоемкость (t), чел.ч/т", "Проектная трудоемкость (T), чел.ч"
         ])
 
@@ -37,7 +36,7 @@ def weights_export(parameters_list):
         wb = Workbook()
         ws = wb.active
         ws.append([
-            "Тип судна", "Водоизмещение (D), т", "Длина (L), м", "Ширина (B), м", "Высота борта (H), м", "Осадка(T), м", "Год",
+            "Тип судна", "Водоизмещение (D), т", "Год",
             "Удельная трудоемкость (t), чел.ч/т", "Проектная трудоемкость (T), чел.ч"
         ])
 
