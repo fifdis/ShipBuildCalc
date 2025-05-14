@@ -6,6 +6,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QIcon, Qt, QPixmap, QPalette, QColor
 from PySide6.QtCore import Qt
+from ship_types import SHIP_TYPES
 
 class ChooseCalcMethodScreen(QWidget):
     def __init__(self, stack):
@@ -17,10 +18,9 @@ class ChooseCalcMethodScreen(QWidget):
         main_layout.setContentsMargins(0, 0, 0, 0)
         main_layout.setSpacing(0)
 
-        # Add blue stripe
         stripe = QWidget()
         stripe.setObjectName("topStripe")
-        stripe.setFixedHeight(80)
+        stripe.setFixedHeight(180)
         
         stripe_layout = QHBoxLayout()
         stripe_layout.setContentsMargins(20, 0, 20, 0)
@@ -28,16 +28,38 @@ class ChooseCalcMethodScreen(QWidget):
         university_label = QLabel("Санкт-Петербургский государственный морской технический университет")
         university_label.setObjectName("universityLabel")
         university_label.setAlignment(Qt.AlignCenter)
+
+        university_icon_label = QLabel()
+        university_icon_label.setObjectName("universityIcon")
+        university_icon_label.setAlignment(Qt.AlignRight)
+        pixmap = QPixmap("icon.png")
+        scaled_pixmap = pixmap.scaled(100, 172, Qt.KeepAspectRatio)
+        university_icon_label.setPixmap(scaled_pixmap)
         
         stripe_layout.addWidget(university_label)
+        stripe_layout.addWidget(university_icon_label)
         stripe.setLayout(stripe_layout)
         main_layout.addWidget(stripe)
 
-        # Content container
+
         content_container = QWidget()
         content_layout = QVBoxLayout()
         content_layout.setAlignment(Qt.AlignCenter)
         content_layout.setSpacing(10)
+
+        # Add ship type selection
+        ship_type_group = QGroupBox("Выберите тип судна")
+        ship_type_group.setObjectName("typeGroup")
+        ship_type_layout = QVBoxLayout()
+        
+        self.ship_type_combo = QComboBox()
+        self.ship_type_combo.setEditable(True)
+        self.ship_type_combo.setInsertPolicy(QComboBox.NoInsert)
+        self.ship_type_combo.addItems(SHIP_TYPES)
+        
+        ship_type_layout.addWidget(self.ship_type_combo)
+        ship_type_group.setLayout(ship_type_layout)
+        content_layout.addWidget(ship_type_group)
 
         button_layout = QHBoxLayout()
         button_layout.setSpacing(20)
@@ -48,7 +70,7 @@ class ChooseCalcMethodScreen(QWidget):
 
         self.btn_displacement = QPushButton("По водоизмещению")
         self.btn_displacement.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
-        self.btn_displacement.clicked.connect(lambda: self.stack.setCurrentIndex(2))
+        self.btn_displacement.clicked.connect(self.on_displacement_click)
 
         self.btn_mass_loads = QPushButton("По нагрузкам масс")
         self.btn_mass_loads.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
@@ -72,5 +94,16 @@ class ChooseCalcMethodScreen(QWidget):
 
     def show_under_development(self):
         QMessageBox.information(self, "Раздел в разработке", "Раздел находится в разработке. Следите за обновлениями.")
+
+    def on_displacement_click(self):
+        ship_type = self.ship_type_combo.currentText()
+        if ship_type not in SHIP_TYPES:
+            QMessageBox.warning(self, "Предупреждение", "Пожалуйста, выберите тип судна перед продолжением.")
+            return
+        
+        displacement_screen = self.stack.widget(2)
+        displacement_screen.set_ship_type(ship_type)
+        
+        self.stack.setCurrentIndex(2)
 
 

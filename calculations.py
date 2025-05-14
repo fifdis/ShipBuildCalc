@@ -1,6 +1,6 @@
 #coding: utf-8
 import math
-from database import get_formula_by_ship_name
+from database import get_formula_by_ship_name, get_year_coefficient_by_year
 
 def evaluate_formula(formula_str: str, D: float) -> float:
     allowed_names = {
@@ -18,4 +18,9 @@ def calculate_t(displacement: float, ship_type: str) -> float:
 
 def calculate_T(displacement: float, t: float) -> float:
     return displacement * t
+
+def calculate_T_with_year_coefficient(T: float, year: int) -> float:
+    kt = get_year_coefficient_by_year(year)
+    return T * kt
+
 

@@ -32,3 +32,14 @@ def get_ship_types():
             return [row[0] for row in cur.fetchall()]
     finally:
         conn.close()
+
+def get_year_coefficient_by_year(year: int) -> float:
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT kt FROM year_coefficients WHERE year = %s", (year,))
+            result = cur.fetchone()
+            return result[0] if result else None
+    finally:
+        conn.close()
+

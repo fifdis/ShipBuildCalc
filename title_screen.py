@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QIcon, Qt, QPixmap, QPalette, QColor
 from PySide6.QtCore import Qt
 
-# DEFAULT_IMAGE_PATH = "sydno.png"
+IMAGE_PATH = "icon.png"
 
 class TitleScreen(QWidget):
     def __init__(self, stack):
@@ -19,10 +19,10 @@ class TitleScreen(QWidget):
         main_layout.setContentsMargins(0, 0, 0, 0)
         main_layout.setSpacing(0)
 
-        # Add blue stripe
+        # голубая полоса вверху окна с названием университета
         stripe = QWidget()
         stripe.setObjectName("topStripe")
-        stripe.setFixedHeight(80)
+        stripe.setFixedHeight(180)
         
         stripe_layout = QHBoxLayout()
         stripe_layout.setContentsMargins(20, 0, 20, 0)
@@ -30,8 +30,16 @@ class TitleScreen(QWidget):
         university_label = QLabel("Санкт-Петербургский государственный морской технический университет")
         university_label.setObjectName("universityLabel")
         university_label.setAlignment(Qt.AlignCenter)
+
+        university_icon_label = QLabel()
+        university_icon_label.setObjectName("universityIcon")
+        university_icon_label.setAlignment(Qt.AlignRight)
+        pixmap = QPixmap(IMAGE_PATH)
+        scaled_pixmap = pixmap.scaled(100, 172, Qt.KeepAspectRatio)
+        university_icon_label.setPixmap(scaled_pixmap)
         
         stripe_layout.addWidget(university_label)
+        stripe_layout.addWidget(university_icon_label)
         stripe.setLayout(stripe_layout)
         main_layout.addWidget(stripe)
 
@@ -45,18 +53,23 @@ class TitleScreen(QWidget):
         self.title_label.setObjectName("titleLabel")
         self.title_label.setAlignment(Qt.AlignCenter)
 
-        # Add test label
-        self.test_label = QLabel("В соответствии с требованиями приказа Министерства промышленности и торговли РФ №958 от 23.03.2023")
-        self.test_label.setObjectName("testLabel")
-        self.test_label.setAlignment(Qt.AlignCenter)
+        self.law_label = QLabel("В соответствии с требованиями приказа Министерства промышленности и торговли РФ №958 от 23.03.2023\n\"Об утверждении нормативов трудоемкости строительства судов\"")
+        self.law_label.setObjectName("testLabel")
+        self.law_label.setAlignment(Qt.AlignCenter)
+
 
         self.start_button = QPushButton("Перейти к расчетам")
         self.start_button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         self.start_button.clicked.connect(lambda: self.stack.setCurrentIndex(1))
 
+        self.author_label = QLabel("Автор: Рафальская Марина, СПбГМТУ.\nСанкт-Петербург, 2025 год")
+        self.author_label.setObjectName("authorLabel")
+        self.author_label.setAlignment(Qt.AlignCenter)
+
         content_layout.addWidget(self.title_label)
-        content_layout.addWidget(self.test_label)
+        content_layout.addWidget(self.law_label)
         content_layout.addWidget(self.start_button)
+        content_layout.addWidget(self.author_label)
 
         content_container.setLayout(content_layout)
         main_layout.addWidget(content_container)
