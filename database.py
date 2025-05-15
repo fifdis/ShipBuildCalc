@@ -43,3 +43,15 @@ def get_year_coefficient_by_year(year: int) -> float:
     finally:
         conn.close()
 
+def get_kn_coefficient_by_ships_per_year(displacement: float, ships_per_year: int) -> float:
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("""SELECT kn 
+                        FROM annual_ship_count_coefficients 
+                        WHERE amount = %s 
+                        AND %s BETWEEN min_displacement AND max_displacement""", (ships_per_year, displacement, ))
+            result = cur.fetchone()
+            return result[0] if result else None
+    finally:
+        conn.close()

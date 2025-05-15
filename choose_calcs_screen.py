@@ -82,7 +82,7 @@ class ChooseCalcMethodScreen(QWidget):
         button_layout.addWidget(self.btn_displacement)
         button_layout.addWidget(self.btn_mass_loads)
 
-        self.back_button = QPushButton("Вернуться назад")
+        self.back_button = QPushButton("Вернуться на главную")
         self.btn_mass_loads.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         self.back_button.clicked.connect(lambda: self.stack.setCurrentIndex(0))
 
