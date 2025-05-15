@@ -55,3 +55,16 @@ def get_kn_coefficient_by_ships_per_year(displacement: float, ships_per_year: in
             return result[0] if result else None
     finally:
         conn.close()
+
+def get_ki_coefficient_by_series_number(displacement: float, series_number: int) -> float:
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("""SELECT ki 
+                        FROM seriality_coefficients 
+                        WHERE serial_number = %s 
+                        AND %s BETWEEN min_displacement AND max_displacement""", (series_number, displacement, ))
+            result = cur.fetchone()
+            return result[0] if result else None
+    finally:
+        conn.close()

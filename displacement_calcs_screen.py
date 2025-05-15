@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QIcon, Qt, QPixmap, QPalette, QColor
 from PySide6.QtCore import Qt
 
-from calculations import calculate_t, calculate_T, calculate_T_with_year_coefficient, calculate_T_with_ships_per_year
+from calculations import calculate_t, calculate_T, calculate_T_with_year_coefficient, calculate_T_with_ships_per_year, calculate_T_with_series_number
 from excel_export import displacement_export
 from ship_types import SHIP_TYPES
 
@@ -148,17 +148,18 @@ class DisplacementCalcScreen(QWidget):
             T = calculate_T(displacement, t)
             T_kt = calculate_T_with_year_coefficient(T, year)
             T_kn = calculate_T_with_ships_per_year(T_kt, displacement, ships_per_year)
-           # T_ki = calculate_T_with_series_number(T_kn, displacement, series_number)
+            T_ki = calculate_T_with_series_number(T_kn, displacement, series_number)
+
 
             if t < 0 or T < 0:
                 raise ValueError("Результаты не могут быть отрицательными.")
 
-            self.show_results(t, T, T_kt, T_kn)
+            self.show_results(t, T, T_kt, T_kn, T_ki)
 
         except ValueError as e:
             QMessageBox.critical(self, "Ошибка", f"Проверьте правильность введенных данных. Ошибка: {e}")
 
-    def show_results(self, t, T, T_kt, T_kn):
+    def show_results(self, t, T, T_kt, T_kn, T_ki):
         def get_or_default(widget: QLineEdit) -> str:
             text = widget.text().strip()
             return text if text else "Не указано."
@@ -173,6 +174,7 @@ class DisplacementCalcScreen(QWidget):
         self.result_t_label.setText(f"Результат удельной трудоемкости (t): {t:.2f} чел.ч/т")
         self.result_kt_label.setText(f"С учетом поправочного коэффициента Kt: {T_kt:.2f} чел.ч")
         self.result_kn_label.setText(f"С учетом поправочного коэффициента Kn: {T_kn:.2f} чел.ч")
+        self.result_ki_label.setText(f"С учетом поправочного коэффициента Ki: {T_ki:.2f} чел.ч")
 
     def to_float(self, text, default=0.0):
         try:
@@ -193,9 +195,11 @@ class DisplacementCalcScreen(QWidget):
         T_text = self.to_float(self.result_label.text().split(":")[-1].replace(" чел.ч", ""))
         T_kt_text = self.to_float(self.result_kt_label.text().split(":")[-1].replace(" чел.ч", ""))
         T_kn_text = self.to_float(self.result_kn_label.text().split(":")[-1].replace(" чел.ч", ""))
+        T_ki_text = self.to_float(self.result_ki_label.text().split(":")[-1].replace(" чел.ч", ""))
+
 
         parameters_list = [ship_type, project, displacement, year,
-                         ships_per_year, series_number, t_text, T_text, T_kt_text, T_kn_text]
+                         ships_per_year, series_number, t_text, T_text, T_kt_text, T_kn_text, T_ki_text]
 
         displacement_export(parameters_list)
         QMessageBox.information(self, "Успех", "Данные успешно добавлены в Excel.")
