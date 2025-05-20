@@ -94,8 +94,15 @@ class DisplacementCalcScreen(QWidget):
         self.result_kn_label = QLabel("С учетом поправочного коэффициента Kn: ")
         self.result_ki_label = QLabel("С учетом поправочного коэффициента Ki: ")
 
+        self.continue_calcs_button = QPushButton("Продолжить расчеты с выбранным типом судна")
+        self.continue_calcs_button.clicked.connect(self.export_to_excel)
+
         self.excel_export_button = QPushButton("Загрузить данные в Excel")
         self.excel_export_button.clicked.connect(self.export_to_excel)
+
+        self.export_button = QPushButton("Экспорт")
+        self.export_button.clicked.connect(self.export_to_excel)
+
 
         right_layout.addWidget(self.result_type_label)
         right_layout.addWidget(self.result_project_label)
@@ -107,7 +114,9 @@ class DisplacementCalcScreen(QWidget):
         right_layout.addWidget(self.result_kt_label)
         right_layout.addWidget(self.result_kn_label)
         right_layout.addWidget(self.result_ki_label)
+        right_layout.addWidget(self.continue_calcs_button)
         right_layout.addWidget(self.excel_export_button)
+        right_layout.addWidget(self.export_button)
 
         right_group.setLayout(right_layout)
 

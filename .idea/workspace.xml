@@ -4,13 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b34528f1-24cc-4a24-91b4-aa648c52cabb" name="Changes" comment="Ссылки на приказ">
+    <list default="true" id="b34528f1-24cc-4a24-91b4-aa648c52cabb" name="Changes" comment="Расчет коэффициента Ki">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/calculations.py" beforeDir="false" afterPath="$PROJECT_DIR$/calculations.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/choose_calcs_screen.py" beforeDir="false" afterPath="$PROJECT_DIR$/choose_calcs_screen.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/database.py" beforeDir="false" afterPath="$PROJECT_DIR$/database.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/displacement_calcs_screen.py" beforeDir="false" afterPath="$PROJECT_DIR$/displacement_calcs_screen.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/excel_export.py" beforeDir="false" afterPath="$PROJECT_DIR$/excel_export.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -277,7 +273,23 @@
       <option name="project" value="LOCAL" />
       <updated>1747264096966</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="Расчет коэффициента Kn">
+      <option name="closed" value="true" />
+      <created>1747269374769</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1747269374769</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Расчет коэффициента Ki">
+      <option name="closed" value="true" />
+      <created>1747270315387</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1747270315387</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -305,16 +317,8 @@
     <MESSAGE value="Удалена металлоемкость" />
     <MESSAGE value="Тип судна перенесен на другой экран, добавлен рассчет с учетом года выпуска судна" />
     <MESSAGE value="Ссылки на приказ" />
-    <option name="LAST_COMMIT_MESSAGE" value="Ссылки на приказ" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/displacement_calcs_screen.py</url>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+    <MESSAGE value="Расчет коэффициента Kn" />
+    <MESSAGE value="Расчет коэффициента Ki" />
+    <option name="LAST_COMMIT_MESSAGE" value="Расчет коэффициента Ki" />
   </component>
 </project>
