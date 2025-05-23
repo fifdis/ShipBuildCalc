@@ -4,7 +4,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout, QPushButton, QMessageBox,
     QLineEdit, QComboBox, QSizePolicy, QGraphicsOpacityEffect, QGroupBox
 )
-from PySide6.QtGui import QIcon, Qt, QPixmap, QPalette, QColor
+from PySide6.QtGui import QIcon, Qt, QPixmap, QPalette, QColor, QCursor
 from PySide6.QtCore import Qt
 from ship_types import SHIP_TYPES
 
@@ -13,6 +13,7 @@ class ChooseCalcMethodScreen(QWidget):
         super().__init__()
         self.stack = stack
         self.setStyleSheet(open('style.css').read())
+        self.data_ship = [ ]
 
         main_layout = QVBoxLayout()
         main_layout.setContentsMargins(0, 0, 0, 0)
@@ -40,7 +41,6 @@ class ChooseCalcMethodScreen(QWidget):
         stripe_layout.addWidget(university_icon_label)
         stripe.setLayout(stripe_layout)
         main_layout.addWidget(stripe)
-
 
         content_container = QWidget()
         content_layout = QVBoxLayout()
@@ -90,6 +90,24 @@ class ChooseCalcMethodScreen(QWidget):
         content_layout.addLayout(button_layout)
         content_layout.addWidget(self.back_button)
 
+
+        spacer = QWidget()
+        spacer.setFixedHeight(50)
+        content_layout.addWidget(spacer)
+
+
+        link_layout = QHBoxLayout()
+        link_layout.addStretch() 
+        
+        self.next_page_link = QLabel("Перейти к анализам результатов ->")
+        self.next_page_link.setObjectName("nextPageLink")
+        self.next_page_link.setCursor(QCursor(Qt.PointingHandCursor))
+        self.next_page_link.setAlignment(Qt.AlignRight)
+        self.next_page_link.mousePressEvent = self.on_next_page_click
+        
+        link_layout.addWidget(self.next_page_link)
+        content_layout.addLayout(link_layout)
+
         content_container.setLayout(content_layout)
         main_layout.addWidget(content_container)
 
@@ -105,8 +123,26 @@ class ChooseCalcMethodScreen(QWidget):
             return
         
         displacement_screen = self.stack.widget(2)
-        displacement_screen.set_ship_type(ship_type)
+        if displacement_screen.ship_type != ship_type:
+            reply = QMessageBox.question(self, "Предупреждение", 
+                "Хотите начать новую серию расчетов?\nДанные по предыдущему типу судна будут потеряны.",
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+            
+            if reply == QMessageBox.Yes:
+                displacement_screen.set_ship_type(ship_type, clear_calculations=True)
+            else:
+                return
+        else:
+            displacement_screen.set_ship_type(ship_type, clear_calculations=False)
         
         self.stack.setCurrentIndex(2)
+
+    def on_next_page_click(self, event):
+        # For now, just show a message that the page is under development
+        QMessageBox.information(self, "Раздел в разработке", "Следующая страница находится в разработке. Следите за обновлениями.")
+        # When ready, uncomment this line to switch to the next screen:
+        # self.stack.setCurrentIndex(4)  # Assuming the new screen will be at index 4
+
+
 
 

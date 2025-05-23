@@ -41,7 +41,16 @@ QLabel#shipInfoLabel {
     font-style: italic;
     color: #08204a;
 }
-
+QLabel#nextPageLink {
+    color: #0066cc;
+    text-decoration: underline;
+    font-size: 20px;
+    padding: 5px;
+    font-weight: bold;
+}
+QLabel#nextPageLink:hover {
+    color: #004499;
+}
 QPushButton {
     background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, stop:0 #52a8ff, stop:1 #005cb8);
     font-size: 18px;
