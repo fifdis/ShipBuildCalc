@@ -103,7 +103,7 @@ class ChooseCalcMethodScreen(QWidget):
         self.next_page_link.setObjectName("nextPageLink")
         self.next_page_link.setCursor(QCursor(Qt.PointingHandCursor))
         self.next_page_link.setAlignment(Qt.AlignRight)
-        self.next_page_link.mousePressEvent = self.on_next_page_click
+        self.next_page_link.mousePressEvent = self.go_to_results_page
         
         link_layout.addWidget(self.next_page_link)
         content_layout.addLayout(link_layout)
@@ -112,6 +112,9 @@ class ChooseCalcMethodScreen(QWidget):
         main_layout.addWidget(content_container)
 
         self.setLayout(main_layout)
+
+    def go_to_results_page(self, event):
+        self.stack.setCurrentIndex(4)
 
     def show_under_development(self):
         QMessageBox.information(self, "Раздел в разработке", "Раздел находится в разработке. Следите за обновлениями.")

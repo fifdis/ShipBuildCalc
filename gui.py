@@ -12,7 +12,7 @@ from title_screen import TitleScreen
 from choose_calcs_screen import ChooseCalcMethodScreen
 from displacement_calcs_screen import DisplacementCalcScreen
 from weights_calcs_screen import WeightsCalcScreen
-
+from datacharts_screen import DatachartsScreen
 
 ICON_PATH = "icon.png"
 
@@ -21,8 +21,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle("Калькулятор трудоемкости строительства судов")
         self.setGeometry(100, 100, 1000, 600)
-        
-        # Set window icon
+
         self.setWindowIcon(QIcon(ICON_PATH))
 
         palette = QPalette()
@@ -34,12 +33,14 @@ class MainWindow(QMainWindow):
         self.calc_method_screen = ChooseCalcMethodScreen(self.stack)
         self.displacement_calc_screen = DisplacementCalcScreen(self.stack)
         self.weights_calc_screen = WeightsCalcScreen(self.stack)
+        self.datacharts_screen = DatachartsScreen(self.stack)
 
 
         self.stack.addWidget(self.title_screen)
         self.stack.addWidget(self.calc_method_screen)
         self.stack.addWidget(self.displacement_calc_screen)
         self.stack.addWidget(self.weights_calc_screen)
+        self.stack.addWidget(self.datacharts_screen)
 
         self.setCentralWidget(self.stack)
 

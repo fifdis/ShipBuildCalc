@@ -4,9 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b34528f1-24cc-4a24-91b4-aa648c52cabb" name="Changes" comment="Просто добавлены кнопки для активации дальнейшего продолжения расчетов">
+    <list default="true" id="b34528f1-24cc-4a24-91b4-aa648c52cabb" name="Changes" comment="Накопление расчетов в отдельные таблицы, начало работы с экраном графики">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/choose_calcs_screen.py" beforeDir="false" afterPath="$PROJECT_DIR$/choose_calcs_screen.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/displacement_calcs_screen.py" beforeDir="false" afterPath="$PROJECT_DIR$/displacement_calcs_screen.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -297,7 +299,15 @@
       <option name="project" value="LOCAL" />
       <updated>1747743811706</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="Накопление расчетов в отдельные таблицы, начало работы с экраном графики">
+      <option name="closed" value="true" />
+      <created>1747982330552</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1747982330552</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -328,6 +338,7 @@
     <MESSAGE value="Расчет коэффициента Kn" />
     <MESSAGE value="Расчет коэффициента Ki" />
     <MESSAGE value="Просто добавлены кнопки для активации дальнейшего продолжения расчетов" />
-    <option name="LAST_COMMIT_MESSAGE" value="Просто добавлены кнопки для активации дальнейшего продолжения расчетов" />
+    <MESSAGE value="Накопление расчетов в отдельные таблицы, начало работы с экраном графики" />
+    <option name="LAST_COMMIT_MESSAGE" value="Накопление расчетов в отдельные таблицы, начало работы с экраном графики" />
   </component>
 </project>

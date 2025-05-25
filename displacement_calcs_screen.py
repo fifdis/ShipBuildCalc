@@ -25,8 +25,8 @@ class DisplacementCalcScreen(QWidget):
 
         layout = QHBoxLayout()
 
-        left_group = QGroupBox("Входные данные")
-        left_layout = QVBoxLayout()
+        self.left_group = QGroupBox("Входные данные")
+        self.left_layout = QVBoxLayout()
 
         required_group = QGroupBox("Обязательные")
         required_group.setObjectName("requiredGroup")
@@ -72,12 +72,12 @@ class DisplacementCalcScreen(QWidget):
         back_button = QPushButton("Вернуться назад")
         back_button.clicked.connect(lambda: self.stack.setCurrentIndex(1))
 
-        left_layout.addWidget(required_group)
+        self.left_layout.addWidget(required_group)
         #left_layout.addWidget(optional_group)
-        left_layout.addWidget(self.calc_button)
-        left_layout.addWidget(back_button)
+        self.left_layout.addWidget(self.calc_button)
+        self.left_layout.addWidget(back_button)
 
-        left_group.setLayout(left_layout)
+        self.left_group.setLayout(self.left_layout)
 
         right_group = QGroupBox("Результаты")
 
@@ -122,10 +122,10 @@ class DisplacementCalcScreen(QWidget):
 
         right_group.setLayout(right_layout)
 
-        left_group.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.left_group.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         right_group.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
 
-        layout.addWidget(left_group)
+        layout.addWidget(self.left_group)
         layout.addWidget(right_group)
 
         self.setLayout(layout)
