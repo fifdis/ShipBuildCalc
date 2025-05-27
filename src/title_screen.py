@@ -1,19 +1,23 @@
+import os
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget,
     QLabel, QStackedWidget, QVBoxLayout,
     QHBoxLayout, QPushButton, QMessageBox,
     QLineEdit, QComboBox, QSizePolicy, QGraphicsOpacityEffect, QGroupBox
 )
-from PySide6.QtGui import QIcon, Qt, QPixmap, QPalette, QColor
-from PySide6.QtCore import Qt
+from PySide6.QtGui import QIcon, Qt, QPixmap, QPalette, QColor, QCursor
+from PySide6.QtCore import Qt, QUrl
+from PySide6.QtGui import QDesktopServices
 
-IMAGE_PATH = "icon.png"
+# Get project root directory
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IMAGE_PATH = os.path.join(PROJECT_ROOT, "assets", "icon.png")
 
 class TitleScreen(QWidget):
     def __init__(self, stack):
         super().__init__()
         self.stack = stack
-        self.setStyleSheet(open('style.css').read())
+        self.setStyleSheet(open(os.path.join(PROJECT_ROOT, "styles", "style.css")).read())
 
         main_layout = QVBoxLayout()
         main_layout.setContentsMargins(0, 0, 0, 0)
@@ -54,9 +58,10 @@ class TitleScreen(QWidget):
         self.title_label.setAlignment(Qt.AlignCenter)
 
         self.law_label = QLabel("В соответствии с требованиями приказа Министерства промышленности и торговли РФ №958 от 23.03.2023\n\"Об утверждении нормативов трудоемкости строительства судов\"")
-        self.law_label.setObjectName("testLabel")
+        self.law_label.setObjectName("lawLabel")
         self.law_label.setAlignment(Qt.AlignCenter)
-
+        self.law_label.setCursor(QCursor(Qt.PointingHandCursor))
+        self.law_label.mousePressEvent = self.open_law_link
 
         self.start_button = QPushButton("Перейти к расчетам")
         self.start_button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
@@ -75,5 +80,8 @@ class TitleScreen(QWidget):
         main_layout.addWidget(content_container)
 
         self.setLayout(main_layout)
+
+    def open_law_link(self, event):
+        QDesktopServices.openUrl(QUrl("http://publication.pravo.gov.ru/Document/View/0001202304040039"))
 
 

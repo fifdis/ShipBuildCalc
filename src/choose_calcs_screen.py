@@ -1,3 +1,4 @@
+import os
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget,
     QLabel, QStackedWidget, QVBoxLayout,
@@ -8,11 +9,14 @@ from PySide6.QtGui import QIcon, Qt, QPixmap, QPalette, QColor, QCursor
 from PySide6.QtCore import Qt
 from ship_types import SHIP_TYPES
 
+# Get project root directory
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 class ChooseCalcMethodScreen(QWidget):
     def __init__(self, stack):
         super().__init__()
         self.stack = stack
-        self.setStyleSheet(open('style.css').read())
+        self.setStyleSheet(open(os.path.join(PROJECT_ROOT, "styles", "style.css")).read())
         self.data_ship = [ ]
 
         main_layout = QVBoxLayout()
@@ -33,7 +37,7 @@ class ChooseCalcMethodScreen(QWidget):
         university_icon_label = QLabel()
         university_icon_label.setObjectName("universityIcon")
         university_icon_label.setAlignment(Qt.AlignRight)
-        pixmap = QPixmap("icon.png")
+        pixmap = QPixmap(os.path.join(PROJECT_ROOT, "assets", "icon.png"))
         scaled_pixmap = pixmap.scaled(100, 172, Qt.KeepAspectRatio)
         university_icon_label.setPixmap(scaled_pixmap)
         

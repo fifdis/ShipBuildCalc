@@ -5,7 +5,8 @@ from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget,
     QLabel, QStackedWidget, QVBoxLayout,
     QHBoxLayout, QPushButton, QMessageBox,
-    QLineEdit, QComboBox, QSizePolicy, QGraphicsOpacityEffect, QGroupBox
+    QLineEdit, QComboBox, QSizePolicy, QGraphicsOpacityEffect, QGroupBox,
+    QDialog, QDialogButtonBox
 )
 from PySide6.QtGui import QIcon, Qt, QPixmap, QPalette, QColor
 from PySide6.QtCore import Qt
@@ -14,12 +15,14 @@ from calculations import calculate_t, calculate_T, calculate_T_with_year_coeffic
 from excel_export import displacement_export
 from ship_types import SHIP_TYPES
 
+# Get project root directory
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class DisplacementCalcScreen(QWidget):
     def __init__(self, stack):
         super().__init__()
         self.stack = stack
-        self.setStyleSheet(open('style.css').read())
+        self.setStyleSheet(open(os.path.join(PROJECT_ROOT, "styles", "style.css")).read())
         self.ship_type = None
         self.calculations_list = [] 
 
@@ -99,12 +102,9 @@ class DisplacementCalcScreen(QWidget):
         self.continue_calcs_button = QPushButton("Продолжить расчеты с выбранным типом судна")
         self.continue_calcs_button.clicked.connect(self.continue_calcs)
 
-        self.excel_export_button = QPushButton("Загрузить данные в Excel")
-        self.excel_export_button.clicked.connect(self.export_to_excel)
-
-        self.export_button = QPushButton("Экспорт")
-        self.export_button.clicked.connect(self.export_to_excel)
-
+        self.export_button = QPushButton("Экспортировать накопленные данные [0]")
+        self.export_button.clicked.connect(self.show_export_dialog)
+        self.update_export_button_text()
 
         right_layout.addWidget(self.result_type_label)
         right_layout.addWidget(self.result_project_label)
@@ -117,7 +117,6 @@ class DisplacementCalcScreen(QWidget):
         right_layout.addWidget(self.result_kn_label)
         right_layout.addWidget(self.result_ki_label)
         right_layout.addWidget(self.continue_calcs_button)
-        right_layout.addWidget(self.excel_export_button)
         right_layout.addWidget(self.export_button)
 
         right_group.setLayout(right_layout)
@@ -201,6 +200,66 @@ class DisplacementCalcScreen(QWidget):
         except ValueError:
             return default
 
+    def update_excel_button_text(self):
+        # Temporarily commented out as we now use the new export dialog
+        # count = len(self.calculations_list)
+        # self.excel_export_button.setText(f"Загрузить данные в Excel [{count}]")
+        pass
+
+    def update_export_button_text(self):
+        count = len(self.calculations_list)
+        self.export_button.setText(f"Экспортировать накопленные данные [{count}]")
+
+    def show_export_dialog(self):
+        if not self.calculations_list:
+            if not self.result_label.text().strip() or self.result_label.text() == "Результат проектной трудоемкости (T): ":
+                QMessageBox.warning(self, "Предупреждение", "Нет данных для экспорта. Сначала выполните расчет.")
+                return
+
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Выберите формат экспорта")
+        dialog.setMinimumWidth(300)
+
+        layout = QVBoxLayout()
+
+        # Create buttons for each format
+        excel_btn = QPushButton("Excel")
+        xml_btn = QPushButton("XML")
+        json_btn = QPushButton("JSON")
+        csv_btn = QPushButton("CSV")
+
+        # Disable all buttons except Excel
+        xml_btn.setEnabled(False)
+        json_btn.setEnabled(False)
+        csv_btn.setEnabled(False)
+
+        # Add tooltips to disabled buttons
+        xml_btn.setToolTip("Функция будет доступна в будущих версиях")
+        json_btn.setToolTip("Функция будет доступна в будущих версиях")
+        csv_btn.setToolTip("Функция будет доступна в будущих версиях")
+
+        # Connect Excel button to export function
+        excel_btn.clicked.connect(lambda: self.handle_export("excel", dialog))
+
+        # Add buttons to layout
+        layout.addWidget(excel_btn)
+        layout.addWidget(xml_btn)
+        layout.addWidget(json_btn)
+        layout.addWidget(csv_btn)
+
+        # Add cancel button
+        cancel_btn = QPushButton("Отмена")
+        cancel_btn.clicked.connect(dialog.reject)
+        layout.addWidget(cancel_btn)
+
+        dialog.setLayout(layout)
+        dialog.exec()
+
+    def handle_export(self, format_type, dialog):
+        dialog.accept()
+        if format_type == "excel":
+            self.export_to_excel()
+
     def continue_calcs(self):
         if not self.result_label.text().strip() or self.result_label.text() == "Результат проектной трудоемкости (T): ":
             QMessageBox.warning(self, "Предупреждение", "Нет данных для сохранения. Сначала выполните расчет.")
@@ -223,9 +282,10 @@ class DisplacementCalcScreen(QWidget):
                          ships_per_year, series_number, t_text, T_text, T_kt_text, T_kn_text, T_ki_text]
 
         self.calculations_list.append(parameters_list)
+        self.update_excel_button_text()
+        self.update_export_button_text()
         self.clear_results()
         QMessageBox.information(self, "Успех", "Данные предыдущего расчета сохранены до выгрузки.\nМожете продолжать работу.")
-
 
     def clear_results(self):
         self.result_type_label.setText("Тип судна: ")
@@ -263,6 +323,8 @@ class DisplacementCalcScreen(QWidget):
                              ships_per_year, series_number, t_text, T_text, T_kt_text, T_kn_text, T_ki_text]
             
             self.calculations_list.append(parameters_list)
+            self.update_excel_button_text()
+            self.update_export_button_text()
 
         # Get project number from the first calculation
         project_number = self.calculations_list[0][1] if self.calculations_list else None
@@ -270,7 +332,9 @@ class DisplacementCalcScreen(QWidget):
         # Export all calculations to a single Excel file
         filename = displacement_export(self.calculations_list, project_number)
         
-        self.calculations_list = []  
+        self.calculations_list = []
+        self.update_excel_button_text()
+        self.update_export_button_text()
         QMessageBox.information(self, "Успех", f"Все накопленные данные успешно добавлены в Excel.\nФайл сохранен как: {os.path.basename(filename)}")
 
 

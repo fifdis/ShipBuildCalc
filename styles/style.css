@@ -26,10 +26,16 @@ QLabel#titleLabel {
     color: #08204a;
 }
 
-QLabel#testLabel {
+QLabel#lawLabel {
     font-size: 24px;
     font-weight: bold;
-    color: #08204a;
+    color: #0066cc;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+QLabel#lawLabel:hover {
+    color: #004499;
 }
 
 QLabel#authorLabel {

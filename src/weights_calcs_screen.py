@@ -1,3 +1,4 @@
+import os
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget,
     QLabel, QStackedWidget, QVBoxLayout,
@@ -8,15 +9,17 @@ from PySide6.QtGui import QIcon, Qt, QPixmap, QPalette, QColor
 from PySide6.QtCore import Qt
 
 from calculations import calculate_t, calculate_T
-
 from excel_export import weights_export
 from ship_types import SHIP_TYPES
+
+# Get project root directory
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class WeightsCalcScreen(QWidget):
     def __init__(self, stack):
         super().__init__()
         self.stack = stack
-        self.setStyleSheet(open('style.css').read())
+        self.setStyleSheet(open(os.path.join(PROJECT_ROOT, "styles", "style.css")).read())
 
         layout = QHBoxLayout()
 

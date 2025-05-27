@@ -1,4 +1,5 @@
 import sys
+import os
 
 from typing import List
 
@@ -14,7 +15,9 @@ from displacement_calcs_screen import DisplacementCalcScreen
 from weights_calcs_screen import WeightsCalcScreen
 from datacharts_screen import DatachartsScreen
 
-ICON_PATH = "icon.png"
+# Get project root directory
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ICON_PATH = os.path.join(PROJECT_ROOT, "assets", "icon.png")
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -34,7 +37,6 @@ class MainWindow(QMainWindow):
         self.displacement_calc_screen = DisplacementCalcScreen(self.stack)
         self.weights_calc_screen = WeightsCalcScreen(self.stack)
         self.datacharts_screen = DatachartsScreen(self.stack)
-
 
         self.stack.addWidget(self.title_screen)
         self.stack.addWidget(self.calc_method_screen)
