@@ -9,7 +9,6 @@ from PySide6.QtGui import QIcon, Qt, QPixmap, QPalette, QColor, QCursor
 from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices
 
-# Get project root directory
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMAGE_PATH = os.path.join(PROJECT_ROOT, "assets", "icon.png")
 
@@ -47,7 +46,6 @@ class TitleScreen(QWidget):
         stripe.setLayout(stripe_layout)
         main_layout.addWidget(stripe)
 
-        # Content container
         content_container = QWidget()
         content_layout = QVBoxLayout()
         content_layout.setAlignment(Qt.AlignCenter)

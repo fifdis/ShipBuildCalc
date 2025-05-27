@@ -14,7 +14,6 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 
-# Get project root directory
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class DatachartsScreen(QWidget):
@@ -43,10 +42,8 @@ class DatachartsScreen(QWidget):
         self.table_name_label = QLabel("Нет загруженной таблицы")
         layout.addWidget(self.table_name_label)
 
-        # Axis selection layout
         axis_layout = QHBoxLayout()
         
-        # X-axis selection
         x_axis_layout = QVBoxLayout()
         x_axis_layout.addWidget(QLabel("Ось X:"))
         self.x_axis_combo = QComboBox()
@@ -59,7 +56,6 @@ class DatachartsScreen(QWidget):
         x_axis_layout.addWidget(self.x_axis_combo)
         axis_layout.addLayout(x_axis_layout)
         
-        # Y-axis selection
         y_axis_layout = QVBoxLayout()
         y_axis_layout.addWidget(QLabel("Ось Y:"))
         self.y_axis_combo = QComboBox()
@@ -111,7 +107,6 @@ class DatachartsScreen(QWidget):
             x_column = self.x_axis_combo.currentText()
             y_column = self.y_axis_combo.currentText()
             
-            # Check if selected columns exist in the dataframe
             if x_column not in df.columns or y_column not in df.columns:
                 QMessageBox.critical(self, "Ошибка", "Выбранные столбцы не найдены в таблице")
                 return

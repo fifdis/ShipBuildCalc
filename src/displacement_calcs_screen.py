@@ -13,9 +13,9 @@ from PySide6.QtCore import Qt
 
 from calculations import calculate_t, calculate_T, calculate_T_with_year_coefficient, calculate_T_with_ships_per_year, calculate_T_with_series_number
 from excel_export import displacement_export
+from json_export import displacement_export_json
 from ship_types import SHIP_TYPES
 
-# Get project root directory
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class DisplacementCalcScreen(QWidget):
@@ -24,17 +24,19 @@ class DisplacementCalcScreen(QWidget):
         self.stack = stack
         self.setStyleSheet(open(os.path.join(PROJECT_ROOT, "styles", "style.css")).read())
         self.ship_type = None
-        self.calculations_list = [] 
+        self.calculations_list = []
+        
+        self.current_t = 0.0
+        self.current_T = 0.0
+        self.current_T_kt = 0.0
+        self.current_T_kn = 0.0
+        self.current_T_ki = 0.0
 
         layout = QHBoxLayout()
 
         self.left_group = QGroupBox("Входные данные")
         self.left_layout = QVBoxLayout()
-
-        required_group = QGroupBox("Обязательные")
-        required_group.setObjectName("requiredGroup")
-        required_layout = QVBoxLayout()
-        required_layout.setSpacing(10)
+        self.left_layout.setSpacing(10)
 
         self.ship_type_label = QLabel("Тип судна:")
         self.ship_type_value = QLabel()  
@@ -54,20 +56,18 @@ class DisplacementCalcScreen(QWidget):
         self.series_number_label = QLabel("Порядковый номер судна в серии:")
         self.series_number_input = QLineEdit()
 
-        required_layout.addWidget(self.ship_type_label)
-        required_layout.addWidget(self.ship_type_value)
-        required_layout.addWidget(self.displacement_label)
-        required_layout.addWidget(self.displacement_input)
-        required_layout.addWidget(self.project_label)
-        required_layout.addWidget(self.project_input)
-        required_layout.addWidget(self.year_label)
-        required_layout.addWidget(self.year_input)
-        required_layout.addWidget(self.ships_per_year_label)
-        required_layout.addWidget(self.ships_per_year_input)
-        required_layout.addWidget(self.series_number_label)
-        required_layout.addWidget(self.series_number_input)
-
-        required_group.setLayout(required_layout)
+        self.left_layout.addWidget(self.ship_type_label)
+        self.left_layout.addWidget(self.ship_type_value)
+        self.left_layout.addWidget(self.displacement_label)
+        self.left_layout.addWidget(self.displacement_input)
+        self.left_layout.addWidget(self.project_label)
+        self.left_layout.addWidget(self.project_input)
+        self.left_layout.addWidget(self.year_label)
+        self.left_layout.addWidget(self.year_input)
+        self.left_layout.addWidget(self.ships_per_year_label)
+        self.left_layout.addWidget(self.ships_per_year_input)
+        self.left_layout.addWidget(self.series_number_label)
+        self.left_layout.addWidget(self.series_number_input)
 
         self.calc_button = QPushButton("Рассчитать")
         self.calc_button.clicked.connect(self.calculate)
@@ -75,8 +75,6 @@ class DisplacementCalcScreen(QWidget):
         back_button = QPushButton("Вернуться назад")
         back_button.clicked.connect(lambda: self.stack.setCurrentIndex(1))
 
-        self.left_layout.addWidget(required_group)
-        #left_layout.addWidget(optional_group)
         self.left_layout.addWidget(self.calc_button)
         self.left_layout.addWidget(back_button)
 
@@ -162,17 +160,16 @@ class DisplacementCalcScreen(QWidget):
             if series_number <= 0:
                 raise ValueError("Порядковый номер судна должен быть положительным числом.")
 
-            t = calculate_t(displacement, ship_type)
-            T = calculate_T(displacement, t)
-            T_kt = calculate_T_with_year_coefficient(T, year)
-            T_kn = calculate_T_with_ships_per_year(T_kt, displacement, ships_per_year)
-            T_ki = calculate_T_with_series_number(T_kn, displacement, series_number)
+            self.current_t = calculate_t(displacement, ship_type)
+            self.current_T = calculate_T(displacement, self.current_t)
+            self.current_T_kt = calculate_T_with_year_coefficient(self.current_T, year)
+            self.current_T_kn = calculate_T_with_ships_per_year(self.current_T_kt, displacement, ships_per_year)
+            self.current_T_ki = calculate_T_with_series_number(self.current_T_kn, displacement, series_number)
 
-
-            if t < 0 or T < 0:
+            if self.current_t < 0 or self.current_T < 0:
                 raise ValueError("Результаты не могут быть отрицательными.")
 
-            self.show_results(t, T, T_kt, T_kn, T_ki)
+            self.show_results(self.current_t, self.current_T, self.current_T_kt, self.current_T_kn, self.current_T_ki)
 
         except ValueError as e:
             QMessageBox.critical(self, "Ошибка", f"Проверьте правильность введенных данных. Ошибка: {e}")
@@ -201,7 +198,6 @@ class DisplacementCalcScreen(QWidget):
             return default
 
     def update_excel_button_text(self):
-        # Temporarily commented out as we now use the new export dialog
         # count = len(self.calculations_list)
         # self.excel_export_button.setText(f"Загрузить данные в Excel [{count}]")
         pass
@@ -222,32 +218,28 @@ class DisplacementCalcScreen(QWidget):
 
         layout = QVBoxLayout()
 
-        # Create buttons for each format
         excel_btn = QPushButton("Excel")
         xml_btn = QPushButton("XML")
         json_btn = QPushButton("JSON")
         csv_btn = QPushButton("CSV")
 
-        # Disable all buttons except Excel
+        excel_btn.setEnabled(True)
+        json_btn.setEnabled(True)
         xml_btn.setEnabled(False)
-        json_btn.setEnabled(False)
         csv_btn.setEnabled(False)
 
-        # Add tooltips to disabled buttons
+
         xml_btn.setToolTip("Функция будет доступна в будущих версиях")
-        json_btn.setToolTip("Функция будет доступна в будущих версиях")
         csv_btn.setToolTip("Функция будет доступна в будущих версиях")
 
-        # Connect Excel button to export function
         excel_btn.clicked.connect(lambda: self.handle_export("excel", dialog))
+        json_btn.clicked.connect(lambda: self.handle_export("json", dialog))
 
-        # Add buttons to layout
         layout.addWidget(excel_btn)
-        layout.addWidget(xml_btn)
         layout.addWidget(json_btn)
+        layout.addWidget(xml_btn)
         layout.addWidget(csv_btn)
 
-        # Add cancel button
         cancel_btn = QPushButton("Отмена")
         cancel_btn.clicked.connect(dialog.reject)
         layout.addWidget(cancel_btn)
@@ -259,6 +251,72 @@ class DisplacementCalcScreen(QWidget):
         dialog.accept()
         if format_type == "excel":
             self.export_to_excel()
+        elif format_type == "json":
+            self.export_to_json()
+
+    def export_to_excel(self):
+        if not self.calculations_list:
+            if not self.result_label.text().strip() or self.result_label.text() == "Результат проектной трудоемкости (T): ":
+                QMessageBox.warning(self, "Предупреждение", "Нет данных для экспорта. Сначала выполните расчет.")
+                return
+            
+            ship_type = self.ship_type
+            project = self.project_input.text().strip()
+            displacement = self.to_float(self.displacement_input.text())
+            year = self.to_float(self.year_input.text())
+            ships_per_year = self.to_float(self.ships_per_year_input.text())
+            series_number = self.to_float(self.series_number_input.text())
+
+            parameters_list = [ship_type, project, displacement, year,
+                             ships_per_year, series_number, 
+                             self.current_t, self.current_T, 
+                             self.current_T_kt, self.current_T_kn, 
+                             self.current_T_ki]
+            
+            self.calculations_list.append(parameters_list)
+            self.update_excel_button_text()
+            self.update_export_button_text()
+
+        project_number = self.calculations_list[0][1] if self.calculations_list else None
+        
+        filename = displacement_export(self.calculations_list, project_number)
+        
+        self.calculations_list = []
+        self.update_excel_button_text()
+        self.update_export_button_text()
+        QMessageBox.information(self, "Успех", f"Все накопленные данные успешно добавлены в Excel.\nФайл сохранен как: {os.path.basename(filename)}")
+
+    def export_to_json(self):
+        if not self.calculations_list:
+            if not self.result_label.text().strip() or self.result_label.text() == "Результат проектной трудоемкости (T): ":
+                QMessageBox.warning(self, "Предупреждение", "Нет данных для экспорта. Сначала выполните расчет.")
+                return
+            
+            ship_type = self.ship_type
+            project = self.project_input.text().strip()
+            displacement = self.to_float(self.displacement_input.text())
+            year = self.to_float(self.year_input.text())
+            ships_per_year = self.to_float(self.ships_per_year_input.text())
+            series_number = self.to_float(self.series_number_input.text())
+
+            parameters_list = [ship_type, project, displacement, year,
+                             ships_per_year, series_number, 
+                             self.current_t, self.current_T, 
+                             self.current_T_kt, self.current_T_kn, 
+                             self.current_T_ki]
+            
+            self.calculations_list.append(parameters_list)
+            self.update_excel_button_text()
+            self.update_export_button_text()
+
+        project_number = self.calculations_list[0][1] if self.calculations_list else None
+        
+        filename = displacement_export_json(self.calculations_list, project_number)
+        
+        self.calculations_list = []
+        self.update_excel_button_text()
+        self.update_export_button_text()
+        QMessageBox.information(self, "Успех", f"Все накопленные данные успешно экспортированы в JSON.\nФайл сохранен как: {os.path.basename(filename)}")
 
     def continue_calcs(self):
         if not self.result_label.text().strip() or self.result_label.text() == "Результат проектной трудоемкости (T): ":
@@ -299,43 +357,6 @@ class DisplacementCalcScreen(QWidget):
         self.result_kn_label.setText("С учетом поправочного коэффициента Kn: ")
         self.result_ki_label.setText("С учетом поправочного коэффициента Ki: ")
         
-
-    def export_to_excel(self):
-        if not self.calculations_list:
-            if not self.result_label.text().strip() or self.result_label.text() == "Результат проектной трудоемкости (T): ":
-                QMessageBox.warning(self, "Предупреждение", "Нет данных для экспорта. Сначала выполните расчет.")
-                return
-            
-            ship_type = self.ship_type
-            project = self.project_input.text().strip()
-            displacement = self.to_float(self.displacement_input.text())
-            year = self.to_float(self.year_input.text())
-            ships_per_year = self.to_float(self.ships_per_year_input.text())
-            series_number = self.to_float(self.series_number_input.text())
-
-            t_text = self.to_float(self.result_t_label.text().split(":")[-1].replace(" чел.ч/т", ""))
-            T_text = self.to_float(self.result_label.text().split(":")[-1].replace(" чел.ч", ""))
-            T_kt_text = self.to_float(self.result_kt_label.text().split(":")[-1].replace(" чел.ч", ""))
-            T_kn_text = self.to_float(self.result_kn_label.text().split(":")[-1].replace(" чел.ч", ""))
-            T_ki_text = self.to_float(self.result_ki_label.text().split(":")[-1].replace(" чел.ч", ""))
-
-            parameters_list = [ship_type, project, displacement, year,
-                             ships_per_year, series_number, t_text, T_text, T_kt_text, T_kn_text, T_ki_text]
-            
-            self.calculations_list.append(parameters_list)
-            self.update_excel_button_text()
-            self.update_export_button_text()
-
-        # Get project number from the first calculation
-        project_number = self.calculations_list[0][1] if self.calculations_list else None
-        
-        # Export all calculations to a single Excel file
-        filename = displacement_export(self.calculations_list, project_number)
-        
-        self.calculations_list = []
-        self.update_excel_button_text()
-        self.update_export_button_text()
-        QMessageBox.information(self, "Успех", f"Все накопленные данные успешно добавлены в Excel.\nФайл сохранен как: {os.path.basename(filename)}")
 
 
 

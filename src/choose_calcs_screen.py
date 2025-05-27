@@ -9,7 +9,6 @@ from PySide6.QtGui import QIcon, Qt, QPixmap, QPalette, QColor, QCursor
 from PySide6.QtCore import Qt
 from ship_types import SHIP_TYPES
 
-# Get project root directory
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class ChooseCalcMethodScreen(QWidget):
@@ -144,11 +143,9 @@ class ChooseCalcMethodScreen(QWidget):
         
         self.stack.setCurrentIndex(2)
 
-    def on_next_page_click(self, event):
-        # For now, just show a message that the page is under development
+    def on_next_page_click(self, event): 
         QMessageBox.information(self, "Раздел в разработке", "Следующая страница находится в разработке. Следите за обновлениями.")
-        # When ready, uncomment this line to switch to the next screen:
-        # self.stack.setCurrentIndex(4)  # Assuming the new screen will be at index 4
+
 
 
 

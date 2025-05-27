@@ -15,7 +15,6 @@ from displacement_calcs_screen import DisplacementCalcScreen
 from weights_calcs_screen import WeightsCalcScreen
 from datacharts_screen import DatachartsScreen
 
-# Get project root directory
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICON_PATH = os.path.join(PROJECT_ROOT, "assets", "icon.png")
 

@@ -12,7 +12,6 @@ from calculations import calculate_t, calculate_T
 from excel_export import weights_export
 from ship_types import SHIP_TYPES
 
-# Get project root directory
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class WeightsCalcScreen(QWidget):
@@ -60,7 +59,6 @@ class WeightsCalcScreen(QWidget):
         required_layout.addWidget(self.mechanism_weight_label)
         required_layout.addWidget(self.mechanism_weight_input)
 
-        # Store references to dynamic fields
         self.biodefense_weight_label = None
         self.biodefense_weight_input = None
 
